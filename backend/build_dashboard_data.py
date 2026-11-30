@@ -49,6 +49,22 @@ TRADUCCION_TIPO_VIA = {
     "CENTER TURN LANE": "Carril central de giro",
 }
 
+TRADUCCION_DEFECTOS = {
+    "NO DEFECTS": "Sin defectos",
+    "UNKNOWN": "Sin dato",
+    "WORN SURFACE": "Superficie desgastada",
+    "OTHER": "Otro",
+    "RUT, HOLES": "Huellas y baches",
+    "SHOULDER DEFECT": "Banquina en mal estado",
+    "DEBRIS ON ROADWAY": "Escombros en la calzada",
+}
+
+TRADUCCION_DANOS = {
+    "OVER $1,500": "Más de $1.500",
+    "$501 - $1,500": "$501 a $1.500",
+    "$500 OR LESS": "Hasta $500",
+}
+
 
 def load_clean_data(clean_csv_path: Path) -> pd.DataFrame:
     if not clean_csv_path.exists():
@@ -126,7 +142,7 @@ def generate_dashboard_payload(df: pd.DataFrame) -> dict:
         df.groupby("calzada_grupo").size().sort_values(ascending=False).reset_index(name="total")
     )
     por_defecto = (
-        df["road_defect"].value_counts().head(5).reset_index()
+        df["road_defect"].replace(TRADUCCION_DEFECTOS).value_counts().head(5).reset_index()
     )
     por_defecto.columns = ["defecto", "total"]
 
@@ -188,7 +204,7 @@ def generate_dashboard_payload(df: pd.DataFrame) -> dict:
         {"nivel": "Fatal", "total": fatales, "color": "#ef4444"},
     ]
 
-    danos_materiales = df["damage"].value_counts().reset_index()
+    danos_materiales = df["damage"].replace(TRADUCCION_DANOS).value_counts().reset_index()
     danos_materiales.columns = ["rango_dano", "total"]
 
     lesiones_detalle = [
@@ -208,7 +224,7 @@ def generate_dashboard_payload(df: pd.DataFrame) -> dict:
         "metadatos": {
             "version": "2.0.0",
             "origen": "data/clean/traffic_accidents_clean.csv",
-            "descripcion": "Datos agregados y normalizados para las 5 vistas del dashboard de siniestralidad vial",
+            "descripcion": "Datos agregados y normalizados para las 5 vistas del tablero de siniestralidad vial",
         },
         "resumen": kpis,
         "cuando": vista_cuando,

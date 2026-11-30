@@ -61,3 +61,28 @@ def test_heatmap_cubre_los_siete_dias_y_veinticuatro_horas(sample_clean_df):
     assert len(heatmap) == 7
     for fila in heatmap:
         assert len(fila["horas"]) == 24
+
+
+def test_por_que_traduce_las_categorias_del_dataset_al_espanol(sample_clean_df):
+    payload = generate_dashboard_payload(sample_clean_df)
+
+    causas = {fila["causa"] for fila in payload["por_que"]["causas_top"]}
+    assert "Sigue demasiado cerca" in causas
+    assert "FOLLOWING TOO CLOSELY" not in causas
+
+    dispositivos = {fila["dispositivo"] for fila in payload["por_que"]["dispositivos_top"]}
+    assert "Sin control" in dispositivos
+    assert "Semáforo" in dispositivos
+    assert "NO CONTROLS" not in dispositivos
+
+    vias = {fila["tipo_via"] for fila in payload["por_que"]["tipos_via_top"]}
+    assert "No dividida" in vias
+    assert "Cruce de cuatro vías" in vias
+    assert "NOT DIVIDED" not in vias
+
+
+def test_por_que_conserva_los_totales_al_traducir(sample_clean_df):
+    payload = generate_dashboard_payload(sample_clean_df)
+    assert sum(fila["total"] for fila in payload["por_que"]["causas_top"]) == 3
+    assert sum(fila["total"] for fila in payload["por_que"]["dispositivos_top"]) == 3
+    assert sum(fila["total"] for fila in payload["por_que"]["tipos_via_top"]) == 3

@@ -12,6 +12,44 @@ from pathlib import Path
 import pandas as pd
 
 
+# Traducción de las categorías del dataset que se muestran en la vista "Por qué".
+# El dataset original conserva las tipificaciones en inglés de las actas; el
+# dashboard es de cara al cliente, así que se publican en español. Las claves que
+# no figuren acá se muestran con su valor original.
+TRADUCCION_CAUSAS = {
+    "UNABLE TO DETERMINE": "No se pudo determinar",
+    "FAILING TO YIELD RIGHT-OF-WAY": "No cede el paso",
+    "FOLLOWING TOO CLOSELY": "Sigue demasiado cerca",
+    "DISREGARDING TRAFFIC SIGNALS": "Ignora el semáforo",
+    "IMPROPER TURNING/NO SIGNAL": "Giro indebido o sin señalizar",
+    "FAILING TO REDUCE SPEED TO AVOID CRASH": "No reduce velocidad a tiempo",
+    "IMPROPER OVERTAKING/PASSING": "Adelantamiento indebido",
+    "DISREGARDING STOP SIGN": "Ignora la señal de PARE",
+}
+
+TRADUCCION_DISPOSITIVOS = {
+    "TRAFFIC SIGNAL": "Semáforo",
+    "STOP SIGN/FLASHER": "Señal de PARE o baliza",
+    "NO CONTROLS": "Sin control",
+    "UNKNOWN": "Sin dato",
+    "OTHER": "Otro",
+    "YIELD": "Ceda el paso",
+    "PEDESTRIAN CROSSING SIGN": "Cruce peatonal",
+    "OTHER REG. SIGN": "Otra señal reglamentaria",
+}
+
+TRADUCCION_TIPO_VIA = {
+    "NOT DIVIDED": "No dividida",
+    "FOUR WAY": "Cruce de cuatro vías",
+    "DIVIDED - W/MEDIAN (NOT RAISED)": "Dividida con mediana baja",
+    "ONE-WAY": "Un solo sentido",
+    "DIVIDED - W/MEDIAN BARRIER": "Dividida con barrera central",
+    "T-INTERSECTION": "Intersección en T",
+    "OTHER": "Otra",
+    "CENTER TURN LANE": "Carril central de giro",
+}
+
+
 def load_clean_data(clean_csv_path: Path) -> pd.DataFrame:
     if not clean_csv_path.exists():
         raise FileNotFoundError(f"No existe el archivo de datos limpio: {clean_csv_path}")
@@ -110,13 +148,16 @@ def generate_dashboard_payload(df: pd.DataFrame) -> dict:
     }
 
     # --- VISTA 4: POR QUÉ OCURREN (CAUSAS, CONTROLES, VÍAS, PRIORIZACIÓN) ---
-    causas_top = df["prim_contributory_cause"].value_counts().head(8).reset_index()
+    causas_es = df["prim_contributory_cause"].replace(TRADUCCION_CAUSAS)
+    causas_top = causas_es.value_counts().head(8).reset_index()
     causas_top.columns = ["causa", "total"]
 
-    dispositivos_top = df["traffic_control_device"].value_counts().head(8).reset_index()
+    dispositivos_es = df["traffic_control_device"].replace(TRADUCCION_DISPOSITIVOS)
+    dispositivos_top = dispositivos_es.value_counts().head(8).reset_index()
     dispositivos_top.columns = ["dispositivo", "total"]
 
-    tipos_via_top = df["trafficway_type"].value_counts().head(8).reset_index()
+    vias_es = df["trafficway_type"].replace(TRADUCCION_TIPO_VIA)
+    tipos_via_top = vias_es.value_counts().head(8).reset_index()
     tipos_via_top.columns = ["tipo_via", "total"]
 
     interseccion_dist = df["interseccion"].value_counts().to_dict()
@@ -126,8 +167,8 @@ def generate_dashboard_payload(df: pd.DataFrame) -> dict:
     ]
 
     # Cruce priorizacion: tipo de vía x intersección (para responder dónde priorizar sin GPS)
-    ct_via_inter = pd.crosstab(df["trafficway_type"], df["interseccion"])
-    top_vias_idx = df["trafficway_type"].value_counts().head(6).index
+    ct_via_inter = pd.crosstab(vias_es, df["interseccion"])
+    top_vias_idx = vias_es.value_counts().head(6).index
     ct_via_inter_top = ct_via_inter.loc[top_vias_idx].reset_index()
     ct_via_inter_top.columns = ["tipo_via", "no_interseccion", "interseccion"]
     priorizacion_vias = ct_via_inter_top.to_dict(orient="records")

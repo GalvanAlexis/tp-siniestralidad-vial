@@ -673,103 +673,103 @@
   "por_que": {
     "causas_top": [
       {
-        "causa": "UNABLE TO DETERMINE",
+        "causa": "No se pudo determinar",
         "total": 58310
       },
       {
-        "causa": "FAILING TO YIELD RIGHT-OF-WAY",
+        "causa": "No cede el paso",
         "total": 42909
       },
       {
-        "causa": "FOLLOWING TOO CLOSELY",
+        "causa": "Sigue demasiado cerca",
         "total": 19074
       },
       {
-        "causa": "DISREGARDING TRAFFIC SIGNALS",
+        "causa": "Ignora el semáforo",
         "total": 14590
       },
       {
-        "causa": "IMPROPER TURNING/NO SIGNAL",
+        "causa": "Giro indebido o sin señalizar",
         "total": 12642
       },
       {
-        "causa": "FAILING TO REDUCE SPEED TO AVOID CRASH",
+        "causa": "No reduce velocidad a tiempo",
         "total": 10675
       },
       {
-        "causa": "IMPROPER OVERTAKING/PASSING",
+        "causa": "Adelantamiento indebido",
         "total": 8302
       },
       {
-        "causa": "DISREGARDING STOP SIGN",
+        "causa": "Ignora la señal de PARE",
         "total": 6746
       }
     ],
     "dispositivos_top": [
       {
-        "dispositivo": "TRAFFIC SIGNAL",
+        "dispositivo": "Semáforo",
         "total": 123923
       },
       {
-        "dispositivo": "STOP SIGN/FLASHER",
+        "dispositivo": "Señal de PARE o baliza",
         "total": 49131
       },
       {
-        "dispositivo": "NO CONTROLS",
+        "dispositivo": "Sin control",
         "total": 29507
       },
       {
-        "dispositivo": "UNKNOWN",
+        "dispositivo": "Sin dato",
         "total": 4455
       },
       {
-        "dispositivo": "OTHER",
+        "dispositivo": "Otro",
         "total": 669
       },
       {
-        "dispositivo": "YIELD",
+        "dispositivo": "Ceda el paso",
         "total": 468
       },
       {
-        "dispositivo": "PEDESTRIAN CROSSING SIGN",
+        "dispositivo": "Cruce peatonal",
         "total": 247
       },
       {
-        "dispositivo": "OTHER REG. SIGN",
+        "dispositivo": "Otra señal reglamentaria",
         "total": 181
       }
     ],
     "tipos_via_top": [
       {
-        "tipo_via": "NOT DIVIDED",
+        "tipo_via": "No dividida",
         "total": 77737
       },
       {
-        "tipo_via": "FOUR WAY",
+        "tipo_via": "Cruce de cuatro vías",
         "total": 49050
       },
       {
-        "tipo_via": "DIVIDED - W/MEDIAN (NOT RAISED)",
+        "tipo_via": "Dividida con mediana baja",
         "total": 34217
       },
       {
-        "tipo_via": "ONE-WAY",
+        "tipo_via": "Un solo sentido",
         "total": 12340
       },
       {
-        "tipo_via": "DIVIDED - W/MEDIAN BARRIER",
+        "tipo_via": "Dividida con barrera central",
         "total": 10719
       },
       {
-        "tipo_via": "T-INTERSECTION",
+        "tipo_via": "Intersección en T",
         "total": 9232
       },
       {
-        "tipo_via": "OTHER",
+        "tipo_via": "Otra",
         "total": 4756
       },
       {
-        "tipo_via": "CENTER TURN LANE",
+        "tipo_via": "Carril central de giro",
         "total": 2862
       }
     ],
@@ -785,32 +785,32 @@
     ],
     "priorizacion_vias": [
       {
-        "tipo_via": "NOT DIVIDED",
+        "tipo_via": "No dividida",
         "no_interseccion": 4537,
         "interseccion": 73200
       },
       {
-        "tipo_via": "FOUR WAY",
+        "tipo_via": "Cruce de cuatro vías",
         "no_interseccion": 732,
         "interseccion": 48318
       },
       {
-        "tipo_via": "DIVIDED - W/MEDIAN (NOT RAISED)",
+        "tipo_via": "Dividida con mediana baja",
         "no_interseccion": 1862,
         "interseccion": 32355
       },
       {
-        "tipo_via": "ONE-WAY",
+        "tipo_via": "Un solo sentido",
         "no_interseccion": 975,
         "interseccion": 11365
       },
       {
-        "tipo_via": "DIVIDED - W/MEDIAN BARRIER",
+        "tipo_via": "Dividida con barrera central",
         "no_interseccion": 659,
         "interseccion": 10060
       },
       {
-        "tipo_via": "T-INTERSECTION",
+        "tipo_via": "Intersección en T",
         "no_interseccion": 187,
         "interseccion": 9045
       }

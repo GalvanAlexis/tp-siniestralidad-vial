@@ -78,9 +78,38 @@ El análisis descriptivo sobre el universo de registros evidencia los siguientes
 2. **Dinámica multivehicular:** El promedio de unidades involucradas es de **2,06** ($Q_1=2, Q_3=2$), demostrando que la tipología preponderante es el choque entre dos vehículos particulares. Los siniestros de 3 o más unidades son poco frecuentes (7 %), pero mucho más graves: el 43,0 % de los hechos con 3 vehículos y el 56,5 % de los de 4 o más dejan lesionados, contra el 24,6 % de los de 2 vehículos.
 3. **Distribución temporal (Patrón Cuándo):**
    * *Estacionalidad anual:* Se verifica un crecimiento progresivo desde 2013 con picos de siniestralidad sostenida previa a 2020 y posterior recuperación de la circulación habitual.
+   * *Estacionalidad mensual:* Octubre es el mes con más siniestros (20.088), seguido por septiembre (19.013) y diciembre (18.813).
    * *Ciclo semanal:* Los viernes concentran el mayor volumen global de hechos (**34.453 casos**), seguidos por jueves (30.784) y sábados (30.706). Domingo y lunes son los días con menos siniestros.
    * *Ciclo diario:* La curva horaria muestra un mínimo pronunciado entre las 03:00 y las 05:00 hs, comenzando a subir con la apertura de actividades matutinas (07:00 a 09:00 hs) y alcanzando una meseta máxima sostenida entre las **14:00 y las 18:00 hs**, que concentra el **35,7 %** de los siniestros en el 21 % de las horas del día (pico a las 17:00 hs, con 16.095 hechos).
    * *La disociación del riesgo fatal:* Mientras que el **volumen** de siniestros domina la tarde, la **letalidad** se concentra de madrugada: la franja de 23:00 a 04:00 hs reúne solo el 10,4 % de los siniestros pero el **29,1 % de los hechos fatales** (4,7 fatales cada 1.000 siniestros, casi tres veces el promedio de 1,7). En las madrugadas de sábado y domingo ocurre el 5,3 % de los siniestros y el 12,5 % de los fatales. El dataset no permite atribuir esta diferencia a una causa: el alcohol figura como causa primaria en apenas 993 actas, por lo que su peso real probablemente esté subregistrado.
+
+### 1.3. Factores Asociados y Contraste de Hipótesis
+Para cada condición se comparó el porcentaje de siniestros con al menos un lesionado contra el promedio general (26,0 %). Son **asociaciones, no relaciones causales**:
+
+| Condición | % de siniestros con lesionados |
+| :--- | :---: |
+| Atropello a peatón | 89,5 % |
+| Choque con ciclista | 75,5 % |
+| 4 o más vehículos | 56,5 % |
+| Desobedecer el semáforo | 43,8 % |
+| No ceder el paso | 34,5 % |
+| Cruce de 4 vías | 32,3 % |
+| Calzada mojada | 28,5 % |
+| Lluvia o nieve | 27,0 % |
+| **Promedio general** | **26,0 %** |
+
+El clima pesa poco: el 74,5 % de los siniestros ocurre con calzada seca y el 78,7 % con clima despejado. La iluminación, en cambio, sí se asocia a la letalidad: de noche con iluminación hay **3,1 hechos fatales cada 1.000 siniestros** (3,0 en noche sin iluminación) contra **1,1 de día**.
+
+Las seis hipótesis de la consigna se plantearon antes del análisis y se contrastaron así:
+
+| | Hipótesis | Resultado | Evidencia |
+| :---: | :--- | :---: | :--- |
+| **H1** | Algunas franjas horarias concentran los siniestros | Se confirma | 35,7 % entre las 14 y las 18 h |
+| **H2** | La iluminación se asocia a la severidad | Se confirma | Fatales cada 1.000: 3,1 de noche y 1,1 de día |
+| **H3** | La calzada se asocia a ciertos tipos de siniestro | No concluyente | Mojada 28,5 % con lesionados y seca 26,6 %; además se midió severidad, no tipo de siniestro |
+| **H4** | Algunas causas se asocian a lesiones | Se confirma | Semáforo ignorado: 43,8 % contra 26 % promedio |
+| **H5** | Más vehículos implican más impacto humano | Se confirma | Con lesionados: 24,6 % con 2 vehículos y 56,5 % con 4 o más |
+| **H6** | Combinaciones de factores definen segmentos | Respaldada | k-Means separa tres perfiles; el árbol usa tipo de impacto, vía y hora |
 
 ---
 
@@ -229,6 +258,8 @@ El agrupamiento reveló tres perfiles nítidos de eventos viales en la ciudad:
 +----------------------------------------------------------------------------------------------------+
 ```
 
+> **Nota metodológica:** el k-Means se entrenó solo con hora, día, mes, cantidad de vehículos e intersección. La severidad, el tipo de impacto, la calzada y las causas de cada perfil **no entraron al modelo**: se describen después, cruzando cada clúster con esas variables. Por eso los perfiles muestran asociaciones y no causas de la severidad.
+
 ---
 
 ### 4.4. Conclusiones y 3 Intervenciones Priorizadas para el Concejo Deliberante
@@ -251,7 +282,7 @@ Basado en la evidencia contrastada, se formulan tres intervenciones concretas, m
 ```
 
 1. **Intervención 1 (Infraestructura Vial en Intersecciones):**
-   * *Evidencia:* Las intersecciones en calzadas no divididas representan el mayor foco de colisiones con personas lesionadas.
+   * *Evidencia:* El **95 %** de los siniestros registrados está relacionado con una intersección, y en los cruces de 4 vías el **32,3 %** deja lesionados (contra 26,0 % de promedio).
    * *Acción:* Modificar la programación semafórica para incorporar fases de **giro protegido exclusivo a la izquierda**, instalar reductores trapezoidales de velocidad 30 metros antes del cruce y reforzar la luminaria LED cenital en las esquinas críticas.
 2. **Intervención 2 (Fiscalización Horaria Inteligente):**
    * *Evidencia:* El volumen y la letalidad no coinciden en el horario. La franja de **14:00 a 18:00 hs** concentra el **35,7 %** de los siniestros (el heatmap 7×24 muestra sus valores máximos de lunes a viernes en esa franja), mientras que la franja de **23:00 a 04:00 hs** reúne el **29,1 % de los hechos fatales** con solo el 10,4 % de los siniestros.
@@ -286,12 +317,13 @@ El volumen actual de Costa Serena (209.275 registros, ~51 MB) se procesa de form
 
 # PARTE III: GUION PARA LA PRESENTACIÓN EJECUTIVA (10 MINUTOS)
 
-Estructura diseñada para la defensa ante la Ing. Marina Solá y el Concejo Deliberante:
+Estructura diseñada para la defensa ante la Ing. Marina Solá y el Concejo Deliberante. La presentación ([`presentacion-grupo-1.pptx`](presentacion-grupo-1.pptx)) sigue estos cinco bloques; cada diapositiva muestra arriba a la derecha el bloque en curso, y sus notas de orador indican el tiempo, el mensaje clave, el dato obligatorio, el pase a la siguiente y la sección de este informe a la que recurrir si hay preguntas. El total previsto es de 9:40, con 20 segundos de margen.
 
-| Diapositiva / Minuto | Título y Enfoque | Mensaje Fuerza a Transmitir |
-| :---: | :--- | :--- |
-| **Minuto 0–2** | **1. ¿Cuál es el problema?** | "Costa Serena dejó de gestionar la seguridad vial por intuición o reclamos vecinales. Analizamos 209.275 hechos reales para justificar técnicamente el presupuesto de prevención." |
-| **Minuto 2–4** | **2. ¿Qué encontramos?** | "1 de cada 4 siniestros deja víctimas corporales (80.091 lesionados y casi 8.000 heridos incapacitantes). El 74% de los choques son solo daños materiales, pero el costo de salud pública está concentrado." |
-| **Minuto 4–6** | **3. ¿Qué factores se asocian?** | "Desmitificamos que los accidentes graves ocurren por lluvia: el 74,5 % ocurre con calzada seca y el 78,7 % con clima despejado, y con lluvia la proporción de hechos con heridos apenas cambia (27,0 % contra 26,0 % promedio). Lo que sí se asocia a lesiones es la conducta en cruces (desobedecer el semáforo: 43,8 %) y el atropello a peatones (89,5 %). En el tiempo, el volumen se concentra de 14 a 18 hs y los fatales, de 23 a 4 hs." |
-| **Minuto 6–8** | **4. ¿Qué debe priorizar el Concejo?** | "Presentamos 3 intervenciones concretas: 1) Semaforización con giro protegido en cruces de 4 vías; 2) Controles de tránsito por la tarde y de velocidad y alcoholemia de madrugada; 3) Campaña en prioridad de paso y protección del peatón." |
-| **Minuto 8–10** | **5. Próximos pasos y Tablero** | "El municipio cuenta desde hoy con un Observatorio Web interactivo mobile-first para consulta permanente de los concejales y un plan de monitoreo para evaluar el éxito en 12 meses." |
+| Bloque / Minuto | Diapositivas | Mensaje Fuerza a Transmitir | Sección del informe |
+| :---: | :--- | :--- | :--- |
+| **1. Problema** (0:00–1:30) | 1 Portada · 2 El cliente · 3 CRISP-DM | "Costa Serena dejó de gestionar la seguridad vial por intuición o reclamos vecinales. Analizamos 209.275 hechos para justificar técnicamente el presupuesto de prevención." | Parte I §1.1–1.4 |
+| **2. Datos** (1:30–3:15) | 4 Los datos · 5 Calidad del dato | "Cero nulos no significaba cero problemas: el faltante estaba escondido en categorías y `crash_type` contaba como lesión a 37.416 choques sin heridos, por eso derivamos nuestra propia severidad." | Parte II §1.1 y §2 |
+| **3. Hallazgos** (3:15–6:15) | 6 Magnitud · 7 Cuándo · 8 Factores · 9 Hipótesis | "1 de cada 4 siniestros deja víctimas. El volumen se concentra de 14 a 18 hs y los fatales, de 23 a 4 hs. Lo que se asocia a lesiones es la conducta en cruces y el atropello a peatones (89,5 %), no la lluvia (27,0 % contra 26,0 % promedio)." | Parte II §1.2 y §1.3 |
+| **4. Modelos** (6:15–7:30) | 10 Modelado en Orange | "74 % de exactitud es lo que acierta un modelo que dice siempre 'Solo daños': los modelos sirven para ponderar factores, no para predecir." | Parte II §3 y §4.1–4.3 |
+| **5. Decisión** (7:30–9:40) | 11 Intervenciones · 12 Tablero · 13 Límites · 14 Cierre | "Tres intervenciones atadas a un dato: cruces, fiscalización en dos franjas y campaña de prioridad de paso. El Observatorio tiene un tablero mobile-first y una línea base para medir el impacto en 12 meses." | Parte II §4.4 y §5 |
+| **Anexo** (solo preguntas) | A1 Consigna · A2 Arquitectura · A3 Workflow en Orange · A4 Fundamentos de los modelos | No se presenta; se usa para responder preguntas técnicas. | Parte I §1.3 · Parte II §2.3, §3 y §5.1 |

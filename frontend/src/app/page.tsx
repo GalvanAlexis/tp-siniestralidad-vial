@@ -340,7 +340,7 @@ export default function Dashboard() {
                 <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-1">
                   <h3 className="text-sm sm:text-base font-bold text-white flex items-center gap-2">
                     <Clock size={16} className="text-blue-400" />
-                    Heatmap: Concentración por Día y Franja Horaria
+                    Mapa de calor: Concentración por Día y Franja Horaria
                   </h3>
                   <div className="flex items-center gap-2">
                     <span className="text-[11px] lg:text-xs text-slate-400 hidden sm:inline">Pico: {picoHeatmap.dia} {picoHeatmap.hora}h ({picoHeatmap.total.toLocaleString("es-AR")} siniestros)</span>

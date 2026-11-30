@@ -86,3 +86,25 @@ def test_por_que_conserva_los_totales_al_traducir(sample_clean_df):
     assert sum(fila["total"] for fila in payload["por_que"]["causas_top"]) == 3
     assert sum(fila["total"] for fila in payload["por_que"]["dispositivos_top"]) == 3
     assert sum(fila["total"] for fila in payload["por_que"]["tipos_via_top"]) == 3
+
+
+def test_condiciones_traduce_los_defectos_de_calzada(sample_clean_df):
+    payload = generate_dashboard_payload(sample_clean_df)
+    defectos = {fila["defecto"] for fila in payload["condiciones"]["defectos"]}
+    assert "Sin defectos" in defectos
+    assert "Huellas y baches" in defectos
+    assert "NO DEFECTS" not in defectos
+    assert "RUT, HOLES" not in defectos
+
+
+def test_severidad_traduce_los_rangos_de_dano(sample_clean_df):
+    payload = generate_dashboard_payload(sample_clean_df)
+    rangos = {fila["rango_dano"] for fila in payload["severidad"]["danos_materiales"]}
+    assert "Más de $1.500" in rangos
+    assert "$501 a $1.500" in rangos
+    assert "OVER $1,500" not in rangos
+
+
+def test_metadatos_no_usan_terminos_en_ingles(sample_clean_df):
+    payload = generate_dashboard_payload(sample_clean_df)
+    assert "dashboard" not in payload["metadatos"]["descripcion"].lower()

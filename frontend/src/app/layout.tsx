@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: "%s | Observatorio Vial"
   },
   description: "Tablero interactivo y análisis integral de siniestralidad vial para el Concejo Deliberante de Costa Serena.",
-  keywords: ["Seguridad Vial", "Observatorio", "Costa Serena", "Siniestros", "Accidentes de tránsito", "Estadísticas", "Dashboard"],
+  keywords: ["Seguridad Vial", "Observatorio", "Costa Serena", "Siniestros", "Accidentes de tránsito", "Estadísticas", "Tablero"],
   authors: [{ name: "Grupo 1" }],
   openGraph: {
     title: "Observatorio Vial | Costa Serena",

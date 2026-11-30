@@ -2,7 +2,7 @@
   "metadatos": {
     "version": "2.0.0",
     "origen": "data/clean/traffic_accidents_clean.csv",
-    "descripcion": "Datos agregados y normalizados para las 5 vistas del dashboard de siniestralidad vial"
+    "descripcion": "Datos agregados y normalizados para las 5 vistas del tablero de siniestralidad vial"
   },
   "resumen": {
     "total_siniestros": 209275,
@@ -579,23 +579,23 @@
     ],
     "defectos": [
       {
-        "defecto": "NO DEFECTS",
+        "defecto": "Sin defectos",
         "total": 171702
       },
       {
-        "defecto": "UNKNOWN",
+        "defecto": "Sin dato",
         "total": 34423
       },
       {
-        "defecto": "WORN SURFACE",
+        "defecto": "Superficie desgastada",
         "total": 1000
       },
       {
-        "defecto": "OTHER",
+        "defecto": "Otro",
         "total": 912
       },
       {
-        "defecto": "RUT, HOLES",
+        "defecto": "Huellas y baches",
         "total": 741
       }
     ],
@@ -836,15 +836,15 @@
     ],
     "danos_materiales": [
       {
-        "rango_dano": "OVER $1,500",
+        "rango_dano": "Más de $1.500",
         "total": 147294
       },
       {
-        "rango_dano": "$501 - $1,500",
+        "rango_dano": "$501 a $1.500",
         "total": 41203
       },
       {
-        "rango_dano": "$500 OR LESS",
+        "rango_dano": "Hasta $500",
         "total": 20778
       }
     ],
